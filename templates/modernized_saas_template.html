@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{PORTAL_TITLE}} - Reconstructed via Craft Anything</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <style>{{TAILWIND_CSS}}</style>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #08090d; color: #f1f5f9; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background-color: #08090d; color: #f1f5f9; }
     .glass-card { background: linear-gradient(145deg, #11151f 0%, #0d1017 100%); border: 1px solid #1e2638; }
     .glass-card:hover { border-color: rgba(249, 115, 22, 0.3); }
     .sparkline-gradient { stop-color: #f97316; stop-opacity: 0.25; }
@@ -143,7 +142,7 @@
 
           <!-- Search Bar -->
           <div class="my-4">
-            <input type="text" id="nodeSearch" onkeyup="searchNodes()" placeholder="Filter nodes by ID or region (e.g., srv-us, srv-eu)..." class="w-full text-xs px-3.5 py-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-slate-200 focus:outline-none focus:border-orange-500/60 transition-colors">
+            <input type="text" id="nodeSearch" aria-label="Filter nodes" onkeyup="searchNodes()" placeholder="Filter nodes by ID or region (e.g., srv-us, srv-eu)..." class="w-full text-xs px-3.5 py-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-slate-200 focus:outline-none focus:border-orange-500/60 transition-colors">
           </div>
 
           <!-- Table Container -->
@@ -182,12 +181,12 @@
 
           <form onsubmit="deployNewNode(event)" class="space-y-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Instance Identifier</label>
+              <label for="nodeTagInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Instance Identifier</label>
               <input type="text" id="nodeTagInput" required value="srv-us-east-02" class="w-full text-xs px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-orange-500 transition-colors">
             </div>
 
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Target Mesh Zone</label>
+              <label for="regionSelect" class="block text-xs font-semibold text-slate-300 mb-1.5">Target Mesh Zone</label>
               <select id="regionSelect" class="w-full text-xs px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-orange-500 transition-colors">
                 <option value="us-east-1a">US-East (us-east-1a)</option>
                 <option value="eu-central-1b">EU-Central (eu-central-1b)</option>
@@ -233,7 +232,7 @@
           <span class="text-base">📡</span>
           <h3 class="text-sm font-bold text-white" id="modalNodeId">Instance Diagnostics</h3>
         </div>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-white text-lg font-bold">&times;</button>
+        <button onclick="closeModal()" aria-label="Close" class="text-slate-400 hover:text-white text-lg font-bold">&times;</button>
       </div>
 
       <div class="space-y-3 text-xs">

@@ -9,6 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const tailwind = () => read("styles/tailwind.css");
 const strip = (s) => s.replace(/<[^>]*>/g, "").trim();
 const titleCase = (s) => s.replace(/[_-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
@@ -31,20 +32,26 @@ function portal(html) {
   const brand = /class="navbar-brand"[^>]*>([^<]+)</.exec(html)?.[1];
   const kpis = [...html.matchAll(/<h2 class="[^"]*">([^<]+)<\/h2>/g)].map((m) => m[1].trim());
   if (!brand || kpis.length < 4) throw new Error("task1_legacy_portal.html: marque ou 4 KPI introuvables");
-  const badge = { HEALTHY: "emerald", "HIGH LOAD": "amber" };
+  // Classes écrites en toutes lettres pour que Tailwind les détecte (npm run css).
+  const badge = {
+    HEALTHY: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
+    "HIGH LOAD": "bg-amber-500/10 text-amber-400 border-amber-500/30",
+  };
+  const badgeDefault = "bg-slate-500/10 text-slate-400 border-slate-500/30";
   const rows = [...html.matchAll(/<tr><td>(.*?)<\/tr>/g)].map((m) => {
     const [id, region, cpu, status] = [...("<td>" + m[1]).matchAll(/<td>(.*?)<\/td>/g)].map((c) => strip(c[1]));
-    const c = badge[status] ?? "slate";
+    const c = badge[status] ?? badgeDefault;
     return `<tr class="hover:bg-slate-800/40 transition-colors">
                   <td class="py-3 px-4 font-mono font-medium text-white">${esc(id)}</td>
                   <td class="py-3 px-4 text-slate-400">${esc(region)}</td>
                   <td class="py-3 px-4 font-semibold text-slate-200">${esc(cpu)}</td>
-                  <td class="py-3 px-4"><span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-${c}-500/10 text-${c}-400 border border-${c}-500/30">${esc(status)}</span></td>
+                  <td class="py-3 px-4"><span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold border ${c}">${esc(status)}</span></td>
                   <td class="py-3 px-4 text-right"><button class="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">Diagnostics</button></td>
                 </tr>`;
   });
   if (!rows.length) throw new Error("task1_legacy_portal.html: aucune ligne de tableau");
   return {
+    TAILWIND_CSS: tailwind(),
     PORTAL_TITLE: esc(brand),
     KPI_NODES: esc(kpis[0]),
     KPI_HEALTH: esc(kpis[1]),
@@ -76,7 +83,7 @@ function arcade(spec, f) {
 }
 
 // --- Tâche 3 : flux (JSON) -> assistant ---
-const wizard = (flow, f) => ({ FLOW_TITLE: esc(need(flow, "flow_name", f)) });
+const wizard = (flow, f) => ({ TAILWIND_CSS: tailwind(), FLOW_TITLE: esc(need(flow, "flow_name", f)) });
 
 const tasks = [
   ["task1_modernized_dashboard.html", "modernized_saas_template.html", () => portal(read("inputs/task1_legacy_portal.html"))],

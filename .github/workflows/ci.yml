@@ -13,6 +13,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
+      - name: Vérifier que styles/tailwind.css est à jour
+        run: |
+          npm run css
+          git diff --exit-code styles/tailwind.css
       - name: Valider les JSON d'entrée
         run: |
           for f in inputs/*.json; do
@@ -23,3 +28,7 @@ jobs:
         run: node scripts/build.mjs
       - name: Vérifier qu'aucun placeholder ne reste dans les sorties
         run: "! grep -n '{{[A-Z_]*}}' outputs/*.html"
+      - name: Tests Playwright
+        run: |
+          npx playwright install --with-deps chromium
+          node tests/smoke.cjs

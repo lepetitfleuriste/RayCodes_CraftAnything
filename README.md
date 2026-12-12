@@ -33,7 +33,25 @@ Le script lit `inputs/` et remplit les `{{PLACEHOLDERS}}` des gabarits pour prod
 | `inputs/task2_arcade_spec.json` | `templates/retro_arcade_template.html` | `outputs/task2_retro_arcade_rebuilder.html` |
 | `inputs/task3_wizard_flow.json` | `templates/enterprise_flow_template.html` | `outputs/task3_enterprise_flow_studio.html` |
 
-Seuls certains champs sont lus (titre, dimensions du canvas, raquette, balle, briques, KPI, lignes du tableau). Les autres valeurs de la spec (vitesses, couleurs, étapes de l'assistant) sont encore codées en dur dans les gabarits. La CI (`.github/workflows/ci.yml`) valide les JSON et vérifie qu'aucun placeholder ne reste.
+Seuls certains champs sont lus (titre, dimensions du canvas, raquette, balle, briques, KPI, lignes du tableau). Les autres valeurs de la spec (vitesses, couleurs, étapes de l'assistant) sont encore codées en dur dans les gabarits. Les sorties sont autonomes : le CSS Tailwind compilé (`styles/tailwind.css`) est intégré, sans CDN ni police distante.
+
+### Développement
+
+```bash
+npm install
+npm run css        # recompile styles/tailwind.css après avoir modifié un gabarit ou build.mjs
+npm test           # génère les sorties puis lance les tests Playwright (tests/smoke.cjs)
+```
+
+Si Playwright ne trouve pas son navigateur, indiquez-le avec `CHROMIUM_PATH=/chemin/vers/chromium`. La CI (`.github/workflows/ci.yml`) vérifie que le CSS est à jour, valide les JSON, génère les sorties et lance les tests (fonctionnement hors ligne, formulaires étiquetés, contrôles clavier/souris/tactile).
+
+### Aperçu
+
+| Tableau de bord | Arcade | Assistant |
+| :---: | :---: | :---: |
+| ![Tableau de bord](docs/screenshots/task1.png) | ![Arcade](docs/screenshots/task2.png) | ![Assistant](docs/screenshots/task3.png) |
+
+Régénérer les captures : `SCREENSHOTS=1 npm test`.
 
 ---
 
