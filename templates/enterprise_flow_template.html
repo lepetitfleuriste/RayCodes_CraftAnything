@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{FLOW_TITLE}} - Reconstructed via Craft Anything</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <style>{{TAILWIND_CSS}}</style>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #08090d; color: #f1f5f9; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background-color: #08090d; color: #f1f5f9; }
     .glass-card { background: linear-gradient(145deg, #11151f 0%, #0d1017 100%); border: 1px solid #1e2638; }
   </style>
 </head>
@@ -30,7 +29,7 @@
 
         <!-- Step 1 Button -->
         <div class="relative z-10 flex flex-col items-center gap-2">
-          <button id="stepBtn1" class="w-10 h-10 rounded-full font-bold text-xs bg-orange-500 text-white flex items-center justify-center border-4 border-[#08090d] shadow-lg shadow-orange-500/30">
+          <button id="stepBtn1" aria-label="Step 1" class="w-10 h-10 rounded-full font-bold text-xs bg-orange-500 text-white flex items-center justify-center border-4 border-[#08090d] shadow-lg shadow-orange-500/30">
             1
           </button>
           <span class="text-xs font-bold text-white">Account & Org</span>
@@ -38,7 +37,7 @@
 
         <!-- Step 2 Button -->
         <div class="relative z-10 flex flex-col items-center gap-2">
-          <button id="stepBtn2" class="w-10 h-10 rounded-full font-bold text-xs bg-slate-800 text-slate-400 flex items-center justify-center border-4 border-[#08090d]">
+          <button id="stepBtn2" aria-label="Step 2" class="w-10 h-10 rounded-full font-bold text-xs bg-slate-800 text-slate-400 flex items-center justify-center border-4 border-[#08090d]">
             2
           </button>
           <span class="text-xs font-medium text-slate-400">Cluster Specs</span>
@@ -46,7 +45,7 @@
 
         <!-- Step 3 Button -->
         <div class="relative z-10 flex flex-col items-center gap-2">
-          <button id="stepBtn3" class="w-10 h-10 rounded-full font-bold text-xs bg-slate-800 text-slate-400 flex items-center justify-center border-4 border-[#08090d]">
+          <button id="stepBtn3" aria-label="Step 3" class="w-10 h-10 rounded-full font-bold text-xs bg-slate-800 text-slate-400 flex items-center justify-center border-4 border-[#08090d]">
             3
           </button>
           <span class="text-xs font-medium text-slate-400">Security & Review</span>
@@ -66,12 +65,12 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Workspace Organization Name</label>
+            <label for="orgName" class="block text-xs font-semibold text-slate-300 mb-1.5">Workspace Organization Name</label>
             <input type="text" id="orgName" value="Quantum-Labs-Edge" oninput="syncSummary()" class="w-full text-xs px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-orange-500 transition-colors">
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Security Administrator Email</label>
+            <label for="adminEmail" class="block text-xs font-semibold text-slate-300 mb-1.5">Security Administrator Email</label>
             <input type="email" id="adminEmail" value="ops@quantumlabs.ai" oninput="syncSummary()" class="w-full text-xs px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-orange-500 transition-colors">
           </div>
         </div>
@@ -84,7 +83,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Cloud Deployment Zone</label>
+            <label for="regionSelect" class="block text-xs font-semibold text-slate-300 mb-1.5">Cloud Deployment Zone</label>
             <select id="regionSelect" onchange="syncSummary()" class="w-full text-xs px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-orange-500 transition-colors">
               <option value="US-East (N. Virginia)">US-East (N. Virginia)</option>
               <option value="EU-Central (Frankfurt)">EU-Central (Frankfurt)</option>
@@ -134,7 +133,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Automated Snapshot Retention</label>
+            <label for="retentionDays" class="block text-xs font-semibold text-slate-300 mb-1.5">Automated Snapshot Retention</label>
             <input type="number" id="retentionDays" value="30" oninput="syncSummary()" class="w-full text-xs px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white focus:outline-none focus:border-orange-500 transition-colors">
           </div>
         </div>

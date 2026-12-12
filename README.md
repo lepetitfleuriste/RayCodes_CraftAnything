@@ -8,13 +8,50 @@
 # Craft Anything: Clean-Room Reverse Engineering & Reconstruction Engine
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
-[![Engine: Pure Rust](https://img.shields.io/badge/Engine-Pure%20Rust-orange.svg)](https://github.com/storytold/craft-anything)
-[![Inspection Tools: 320 Tools](https://img.shields.io/badge/Inspection%20Tools-320%20Compiled-blue.svg)](https://github.com/storytold/craft-anything)
-[![Clean-Room Safety: 100%](https://img.shields.io/badge/Compliance-Clean--Room%20Verified-purple.svg)](https://github.com/storytold/craft-anything)
 [![Protocol: Model Context Protocol](https://img.shields.io/badge/Protocol-MCP%20Native-cyan.svg)](https://github.com/storytold/craft-anything)
 [![Local Footprint: 4GB VRAM / 16GB RAM](https://img.shields.io/badge/Local%20Footprint-4GB%20VRAM%20%2F%2016GB%20RAM-teal.svg)](https://github.com/storytold/craft-anything)
 
 > *"Craft Anything shifts reverse engineering from high-risk binary deconstruction into safe, clean-room functional recreation—coupling 320 compiled Rust inspection probes with local LLM coding orchestrators to rebuild complete web apps, utilities, and UI systems from scratch."*
+
+---
+
+## ℹ️ Ce que contient ce dépôt
+
+Ce dépôt est une **démo de gabarits** : trois modèles HTML (`templates/`), leurs fichiers d'entrée (`inputs/`) et un script qui les assemble. Il **ne contient pas** le moteur Rust ni le serveur MCP (320 outils) décrits plus bas : ceux-ci vivent dans le dépôt [storytold/craft-anything](https://github.com/storytold/craft-anything) et ne sont pas vérifiés ici.
+
+### Générer les sorties
+
+```bash
+node scripts/build.mjs   # Node >= 18, aucune dépendance
+```
+
+Le script lit `inputs/` et remplit les `{{PLACEHOLDERS}}` des gabarits pour produire `outputs/` (ignoré par git) :
+
+| Entrée | Gabarit | Sortie |
+| :--- | :--- | :--- |
+| `inputs/task1_legacy_portal.html` | `templates/modernized_saas_template.html` | `outputs/task1_modernized_dashboard.html` |
+| `inputs/task2_arcade_spec.json` | `templates/retro_arcade_template.html` | `outputs/task2_retro_arcade_rebuilder.html` |
+| `inputs/task3_wizard_flow.json` | `templates/enterprise_flow_template.html` | `outputs/task3_enterprise_flow_studio.html` |
+
+Seuls certains champs sont lus (titre, dimensions du canvas, raquette, balle, briques, KPI, lignes du tableau). Les autres valeurs de la spec (vitesses, couleurs, étapes de l'assistant) sont encore codées en dur dans les gabarits. Les sorties sont autonomes : le CSS Tailwind compilé (`styles/tailwind.css`) est intégré, sans CDN ni police distante.
+
+### Développement
+
+```bash
+npm install
+npm run css        # recompile styles/tailwind.css après avoir modifié un gabarit ou build.mjs
+npm test           # génère les sorties puis lance les tests Playwright (tests/smoke.cjs)
+```
+
+Si Playwright ne trouve pas son navigateur, indiquez-le avec `CHROMIUM_PATH=/chemin/vers/chromium`. La CI (`.github/workflows/ci.yml`) vérifie que le CSS est à jour, valide les JSON, génère les sorties et lance les tests (fonctionnement hors ligne, formulaires étiquetés, contrôles clavier/souris/tactile).
+
+### Aperçu
+
+| Tableau de bord | Arcade | Assistant |
+| :---: | :---: | :---: |
+| ![Tableau de bord](docs/screenshots/task1.png) | ![Arcade](docs/screenshots/task2.png) | ![Assistant](docs/screenshots/task3.png) |
+
+Régénérer les captures : `SCREENSHOTS=1 npm test`.
 
 ---
 

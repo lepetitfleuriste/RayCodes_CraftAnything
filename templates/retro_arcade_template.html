@@ -91,6 +91,7 @@
       box-shadow: inset 0 0 30px rgba(0,0,0,0.9), 0 0 25px rgba(249, 115, 22, 0.15);
       cursor: crosshair;
       display: block;
+      touch-action: none;
     }
     
     .controls-deck {
@@ -160,7 +161,7 @@
     </div>
 
     <!-- 60 FPS HTML5 Canvas -->
-    <canvas id="gameCanvas" width="{{CANVAS_WIDTH}}" height="{{CANVAS_HEIGHT}}"></canvas>
+    <canvas id="gameCanvas" role="img" aria-label="Brick breaker game: move the paddle with arrow keys, mouse or touch; fire with space or tap" width="{{CANVAS_WIDTH}}" height="{{CANVAS_HEIGHT}}"></canvas>
 
     <!-- Controls & Status Bar -->
     <div class="controls-deck">
@@ -290,7 +291,7 @@
       if (e.key === "Right" || e.key === "ArrowRight") rightPressed = false;
       if (e.key === "Left" || e.key === "ArrowLeft") leftPressed = false;
     });
-    canvas.addEventListener("mousemove", (e) => {
+    canvas.addEventListener("pointermove", (e) => {
       const rect = canvas.getBoundingClientRect();
       const relX = e.clientX - rect.left;
       paddleX = Math.max(0, Math.min(canvas.width - paddleWidth, relX - paddleWidth / 2));
