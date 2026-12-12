@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Valider les JSON d'entrée
+        run: |
+          for f in inputs/*.json; do
+            node -e 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"))' "$f"
+            echo "ok $f"
+          done
+      - name: Générer les sorties (échoue si un placeholder n'a pas de valeur)
+        run: node scripts/build.mjs
+      - name: Vérifier qu'aucun placeholder ne reste dans les sorties
+        run: "! grep -n '{{[A-Z_]*}}' outputs/*.html"
